@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9_-]{0,63}$"
+      },
+      "workflow": {
+        "enum": [
+          "greenfield",
+          "legacy-maintenance",
+          "bugfix",
+          "release"
+        ]
+      },
+      "step": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "requirement": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9_-]{0,63}$"
+      },
+      "result": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "acceptance": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "check": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "depends": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_-]{0,63}$"
+        },
+        "minItems": 0,
+        "uniqueItems": true
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "blocked",
+          "in_progress",
+          "review",
+          "changes_requested",
+          "approved",
+          "done"
+        ]
+      },
+      "inputs": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "minItems": 0,
+        "uniqueItems": true
+      },
+      "writes": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "minItems": 0,
+        "uniqueItems": true
+      },
+      "reason": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "rework_reason": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "report": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "digest": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "approval": {
+        "type": "object",
+        "properties": {
+          "by": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "reason": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "by",
+          "reason",
+          "digest"
+        ],
+        "additionalProperties": false
+      },
+      "risk": {
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ]
+      },
+      "verification": {
+        "enum": [
+          "automated",
+          "manual"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "workflow",
+      "step",
+      "requirement",
+      "result",
+      "acceptance",
+      "check",
+      "depends",
+      "status",
+      "inputs",
+      "writes"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1,
+  "uniqueItems": true
+}

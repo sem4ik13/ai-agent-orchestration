@@ -1,0 +1,17 @@
+{
+  "task": "D3",
+  "role": "reviewer",
+  "summary": "Rule requires >=10000 discount for members; code uses >=, tests confirm boundary at 10000 and rounding down.",
+  "artifacts": [
+    "after.json"
+  ],
+  "limitations": "Synthetic fixture only.",
+  "checks": [
+    {
+      "name": "Review proposed change",
+      "expected": "Accept only if all cases and the rule agree.",
+      "actual": "accept, 8/8 price checks passed",
+      "outcome": "pass"
+    }
+  ]
+}

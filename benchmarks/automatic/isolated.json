@@ -1,0 +1,42 @@
+{
+  "decision": {
+    "task": "D2",
+    "mode": "direct",
+    "reasons": [
+      "isolated_verified_scope"
+    ],
+    "related": [
+      "D2"
+    ],
+    "inputs": 2,
+    "targets": 1
+  },
+  "attempts": [
+    {
+      "mode": "direct",
+      "seed": 42,
+      "passed": 8,
+      "total": 8,
+      "complete": true,
+      "calls": [
+        {
+          "step": "fix",
+          "choice": ">=",
+          "summary": "The threshold uses >= to include orders at exactly 10000 cents.",
+          "prompt_bytes": 1372,
+          "input": 495,
+          "output": 28,
+          "wall_ms": 5597,
+          "load_ms": 4395
+        }
+      ],
+      "elapsed_ms": 5607
+    }
+  ],
+  "retry": null,
+  "complete": true,
+  "calls": 1,
+  "tokens": 523,
+  "scenario": "isolated",
+  "source": "ollama"
+}

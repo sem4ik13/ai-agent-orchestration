@@ -1,0 +1,16 @@
+[project]
+name = "ai-agent-orchestration"
+version = "1.0.0rc3"
+description = "Local task routing, context preparation and review for AI-assisted development"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = []
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+extend-exclude = ["work", "backups", "dist"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

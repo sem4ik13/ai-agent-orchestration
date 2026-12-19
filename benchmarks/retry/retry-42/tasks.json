@@ -1,0 +1,77 @@
+[
+  {
+    "id": "D1",
+    "workflow": "bugfix",
+    "step": "diagnose",
+    "requirement": "D-01",
+    "result": "Identify why the first failing order is wrong.",
+    "acceptance": "Identify the defect class.",
+    "check": "Classify failing case",
+    "inputs": [
+      "original.py",
+      "before.json"
+    ],
+    "writes": [],
+    "depends": [],
+    "status": "done",
+    "report": "D1.json",
+    "digest": "c2e1243650435c89f0b284c72170a9f88d8b94bfce1c723ac3ba0706db277d1d",
+    "approval": {
+      "by": "simulation",
+      "reason": "Fixture oracle passed",
+      "digest": "c2e1243650435c89f0b284c72170a9f88d8b94bfce1c723ac3ba0706db277d1d"
+    }
+  },
+  {
+    "id": "D2",
+    "workflow": "bugfix",
+    "step": "fix",
+    "requirement": "D-01",
+    "result": "Select the comparator for the existing threshold.",
+    "acceptance": "Pass all price cases.",
+    "check": "Run price cases",
+    "inputs": [
+      "original.py",
+      "before.json"
+    ],
+    "writes": [
+      "corrected.py"
+    ],
+    "depends": [
+      "D1"
+    ],
+    "status": "done",
+    "report": "D2.json",
+    "digest": "d62153886a3af19097339bc248842fec26675bf1b2dc769456619431b7ff225f",
+    "approval": {
+      "by": "simulation",
+      "reason": "Fixture oracle passed",
+      "digest": "d62153886a3af19097339bc248842fec26675bf1b2dc769456619431b7ff225f"
+    }
+  },
+  {
+    "id": "D3",
+    "workflow": "bugfix",
+    "step": "review",
+    "requirement": "D-01",
+    "result": "Review the proposed comparator against the rule and results.",
+    "acceptance": "Accept only if all cases and the rule agree.",
+    "check": "Review proposed change",
+    "inputs": [
+      "corrected.py",
+      "after.json"
+    ],
+    "writes": [],
+    "depends": [
+      "D2"
+    ],
+    "status": "done",
+    "report": "D3.json",
+    "digest": "18cebe437d2a3946ef419fc72793495551ce1dd5df062f08f205dafa1a21ea85",
+    "approval": {
+      "by": "simulation",
+      "reason": "Fixture oracle passed",
+      "digest": "18cebe437d2a3946ef419fc72793495551ce1dd5df062f08f205dafa1a21ea85"
+    }
+  }
+]

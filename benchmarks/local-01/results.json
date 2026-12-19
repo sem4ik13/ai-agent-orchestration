@@ -1,0 +1,199 @@
+{
+  "model": "qwen3.5:9b",
+  "ollama": "0.40.24",
+  "options": {
+    "temperature": 0.2,
+    "num_ctx": 4096,
+    "num_batch": 128,
+    "num_predict": 96
+  },
+  "planned_pairs": 3,
+  "runs": [
+    {
+      "mode": "direct",
+      "seed": 41,
+      "passed": 8,
+      "total": 8,
+      "complete": true,
+      "calls": [
+        {
+          "step": "fix",
+          "choice": ">=",
+          "summary": "The threshold uses >= to include orders at exactly 10000 cents.",
+          "prompt_bytes": 1372,
+          "input": 495,
+          "output": 27,
+          "wall_ms": 38464,
+          "load_ms": 4
+        }
+      ],
+      "elapsed_ms": 38497
+    },
+    {
+      "mode": "routed",
+      "seed": 41,
+      "passed": 8,
+      "total": 8,
+      "complete": true,
+      "calls": [
+        {
+          "step": "diagnose",
+          "choice": "threshold",
+          "summary": "Discount applies at >10000 instead of >=10000, causing failure at exactly 10000.",
+          "prompt_bytes": 6770,
+          "input": 1513,
+          "output": 41,
+          "wall_ms": 1973,
+          "load_ms": 4
+        },
+        {
+          "step": "fix",
+          "choice": ">=",
+          "summary": "Changed condition from > to >= to include exactly 10000 cents.",
+          "prompt_bytes": 7065,
+          "input": 1597,
+          "output": 34,
+          "wall_ms": 1908,
+          "load_ms": 4
+        },
+        {
+          "step": "review",
+          "choice": "accept",
+          "summary": "Rule requires >=10000 discount for members; code uses >=, tests confirm boundary at 10000 and rounding down.",
+          "prompt_bytes": 7702,
+          "input": 1682,
+          "output": 39,
+          "wall_ms": 2073,
+          "load_ms": 4
+        }
+      ],
+      "elapsed_ms": 6340
+    },
+    {
+      "mode": "routed",
+      "seed": 42,
+      "passed": 8,
+      "total": 8,
+      "complete": true,
+      "calls": [
+        {
+          "step": "diagnose",
+          "choice": "threshold",
+          "summary": "Discount applies at >10000 instead of >=10000.",
+          "prompt_bytes": 6770,
+          "input": 1513,
+          "output": 30,
+          "wall_ms": 908,
+          "load_ms": 4
+        },
+        {
+          "step": "fix",
+          "choice": ">=",
+          "summary": "The comparator must be >= to include the order subtotal of 10000 cents as per requirement D-01.",
+          "prompt_bytes": 7031,
+          "input": 1586,
+          "output": 43,
+          "wall_ms": 2121,
+          "load_ms": 4
+        },
+        {
+          "step": "review",
+          "choice": "accept",
+          "summary": "Comparator correctly applies 10% discount down to whole cents for members at >=10000 cents; all test cases pass.",
+          "prompt_bytes": 7735,
+          "input": 1691,
+          "output": 37,
+          "wall_ms": 1905,
+          "load_ms": 4
+        }
+      ],
+      "elapsed_ms": 5305
+    },
+    {
+      "mode": "direct",
+      "seed": 42,
+      "passed": 8,
+      "total": 8,
+      "complete": true,
+      "calls": [
+        {
+          "step": "fix",
+          "choice": ">=",
+          "summary": "The threshold uses >= to include orders at exactly 10000 cents.",
+          "prompt_bytes": 1372,
+          "input": 495,
+          "output": 28,
+          "wall_ms": 719,
+          "load_ms": 4
+        }
+      ],
+      "elapsed_ms": 728
+    },
+    {
+      "mode": "direct",
+      "seed": 43,
+      "passed": 8,
+      "total": 8,
+      "complete": true,
+      "calls": [
+        {
+          "step": "fix",
+          "choice": ">=",
+          "summary": "The code uses '>' but tests fail at 10000, so the correct comparator is '>='.",
+          "prompt_bytes": 1372,
+          "input": 495,
+          "output": 38,
+          "wall_ms": 953,
+          "load_ms": 11
+        }
+      ],
+      "elapsed_ms": 963
+    },
+    {
+      "mode": "routed",
+      "seed": 43,
+      "passed": 8,
+      "total": 8,
+      "complete": true,
+      "calls": [
+        {
+          "step": "diagnose",
+          "choice": "threshold",
+          "summary": "Discount applies only when cents > 10000, but requirement specifies >= 10000.",
+          "prompt_bytes": 6770,
+          "input": 1513,
+          "output": 36,
+          "wall_ms": 1064,
+          "load_ms": 8
+        },
+        {
+          "step": "fix",
+          "choice": ">=",
+          "summary": "Change condition from > to >= to include 10000 cents.",
+          "prompt_bytes": 7062,
+          "input": 1592,
+          "output": 33,
+          "wall_ms": 1857,
+          "load_ms": 4
+        },
+        {
+          "step": "review",
+          "choice": "accept",
+          "summary": "Comparator correctly applies 10% discount down to whole cents for members at >=10000 cents; all test cases pass.",
+          "prompt_bytes": 7693,
+          "input": 1681,
+          "output": 37,
+          "wall_ms": 2052,
+          "load_ms": 4
+        }
+      ],
+      "elapsed_ms": 5356
+    }
+  ],
+  "warmup_excluded": {
+    "input": 20,
+    "output": 15,
+    "wall_ms": 6132,
+    "load_ms": 5460
+  }
+}

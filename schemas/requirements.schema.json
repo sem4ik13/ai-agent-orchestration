@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9_-]{0,63}$"
+      },
+      "description": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "required": [
+      "id",
+      "description"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1,
+  "uniqueItems": true
+}

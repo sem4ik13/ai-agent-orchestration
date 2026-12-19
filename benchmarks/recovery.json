@@ -1,0 +1,36 @@
+{
+  "injected": "stale comparator",
+  "passed_after_fault": 7,
+  "detected": "D2: stale evidence or approval",
+  "after_reopen": [
+    "done",
+    "changes_requested",
+    "pending"
+  ],
+  "retry": [
+    {
+      "step": "fix",
+      "choice": ">=",
+      "summary": "Change condition from > to >= to include exactly 10000 cents.",
+      "input": 1618,
+      "output": 34,
+      "wall_ms": 1943,
+      "load_ms": 4
+    },
+    {
+      "step": "review",
+      "choice": "accept",
+      "summary": "Comparator logic matches requirement; all test cases pass including boundary at 10000 cents.",
+      "input": 1682,
+      "output": 32,
+      "wall_ms": 1955,
+      "load_ms": 4
+    }
+  ],
+  "passed_after_retry": 8,
+  "final": [
+    "done",
+    "done",
+    "review"
+  ]
+}

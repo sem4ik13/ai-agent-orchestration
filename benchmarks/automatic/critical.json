@@ -1,0 +1,64 @@
+{
+  "decision": {
+    "task": "D1",
+    "mode": "routed",
+    "reasons": [
+      "risk_not_confirmed_low"
+    ],
+    "related": [
+      "D1",
+      "D2",
+      "D3"
+    ],
+    "inputs": 4,
+    "targets": 1
+  },
+  "attempts": [
+    {
+      "mode": "routed",
+      "seed": 42,
+      "passed": 8,
+      "total": 8,
+      "complete": true,
+      "calls": [
+        {
+          "step": "diagnose",
+          "choice": "threshold",
+          "summary": "Discount applies at >10000 instead of >=10000.",
+          "prompt_bytes": 6770,
+          "input": 1513,
+          "output": 30,
+          "wall_ms": 964,
+          "load_ms": 4
+        },
+        {
+          "step": "fix",
+          "choice": ">=",
+          "summary": "The comparator must be >= to include the order subtotal of 10000 cents as per requirement D-01.",
+          "prompt_bytes": 7031,
+          "input": 1586,
+          "output": 43,
+          "wall_ms": 1294,
+          "load_ms": 4
+        },
+        {
+          "step": "review",
+          "choice": "accept",
+          "summary": "Comparator correctly applies 10% discount down to whole cents for members at >=10000 cents; all test cases pass.",
+          "prompt_bytes": 7735,
+          "input": 1691,
+          "output": 37,
+          "wall_ms": 1137,
+          "load_ms": 4
+        }
+      ],
+      "elapsed_ms": 3763
+    }
+  ],
+  "retry": null,
+  "complete": true,
+  "calls": 3,
+  "tokens": 4900,
+  "scenario": "critical",
+  "source": "ollama"
+}

@@ -1,0 +1,18 @@
+{
+  "task": "D2",
+  "role": "developer",
+  "summary": "Changed threshold from > to >= to include exactly 10000 cents.",
+  "artifacts": [
+    "corrected.py",
+    "after.json"
+  ],
+  "limitations": "Synthetic fixture only.",
+  "checks": [
+    {
+      "name": "Run price cases",
+      "expected": "Pass all price cases.",
+      "actual": ">=, 8/8 price checks passed",
+      "outcome": "pass"
+    }
+  ]
+}

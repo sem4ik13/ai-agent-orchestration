@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "task": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]{0,63}$"
+    },
+    "role": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "summary": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "expected": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "actual": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "outcome": {
+            "enum": [
+              "pass",
+              "fail",
+              "skipped"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "expected",
+          "actual",
+          "outcome"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "limitations": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  },
+  "required": [
+    "task",
+    "role",
+    "summary",
+    "checks",
+    "artifacts",
+    "limitations"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,152 @@
+[
+  {
+    "id": "G1",
+    "requirement": "G-01",
+    "result": "Зафиксировать сценарий",
+    "acceptance": "Заданы цель и исключения",
+    "check": "Сверить G-01 с PRD",
+    "depends": [],
+    "status": "done",
+    "workflow": "greenfield",
+    "step": "brief",
+    "inputs": [],
+    "writes": [],
+    "report": "reports/G1.json",
+    "digest": "576aeda784ac5bad9faf62cfd4a9f164e4f2057e79ecf362251603ddb2eef14f",
+    "approval": {
+      "by": "example-owner",
+      "reason": "Учебная фиксация решения",
+      "digest": "576aeda784ac5bad9faf62cfd4a9f164e4f2057e79ecf362251603ddb2eef14f"
+    }
+  },
+  {
+    "id": "G2",
+    "requirement": "G-01",
+    "result": "Описать контракт",
+    "acceptance": "Согласованы ответы 200 и 404",
+    "check": "Проверить схему и коды",
+    "depends": [
+      "G1"
+    ],
+    "status": "done",
+    "workflow": "greenfield",
+    "step": "plan",
+    "inputs": [],
+    "writes": [],
+    "report": "reports/G2.json",
+    "digest": "838c237dafa042ca7757f0a8695f10b08c1a6fce0bc50f6c4b0f3ceaeb7d3295",
+    "approval": {
+      "by": "example-owner",
+      "reason": "Учебная фиксация решения",
+      "digest": "838c237dafa042ca7757f0a8695f10b08c1a6fce0bc50f6c4b0f3ceaeb7d3295"
+    }
+  },
+  {
+    "id": "G3",
+    "requirement": "G-01",
+    "result": "Настроить окружение",
+    "acceptance": "Чистый запуск воспроизводим",
+    "check": "Повторить запуск по инструкции",
+    "depends": [
+      "G2"
+    ],
+    "status": "pending",
+    "workflow": "greenfield",
+    "step": "setup",
+    "inputs": [
+      "openapi.json"
+    ],
+    "writes": [
+      "env.md"
+    ]
+  },
+  {
+    "id": "G4",
+    "requirement": "G-01",
+    "result": "Описать состояния экрана",
+    "acceptance": "Есть загрузка, данные, пустое состояние и отказ",
+    "check": "Сверить макеты с карточкой G-01",
+    "depends": [
+      "G2"
+    ],
+    "status": "pending",
+    "workflow": "greenfield",
+    "step": "design",
+    "inputs": [],
+    "writes": [
+      "states.md"
+    ]
+  },
+  {
+    "id": "G5",
+    "requirement": "G-01",
+    "result": "Реализовать получение сводки",
+    "acceptance": "Ответы соответствуют контракту",
+    "check": "Проверить известную и отсутствующую категории",
+    "depends": [
+      "G3"
+    ],
+    "status": "pending",
+    "workflow": "greenfield",
+    "step": "api",
+    "inputs": [
+      "openapi.json"
+    ],
+    "writes": [
+      "api.py"
+    ]
+  },
+  {
+    "id": "G6",
+    "requirement": "G-01",
+    "result": "Отобразить сводку",
+    "acceptance": "Ноль отличается от отсутствия категории",
+    "check": "Сверить отображение 0, 3 и 404",
+    "depends": [
+      "G3",
+      "G4"
+    ],
+    "status": "pending",
+    "workflow": "greenfield",
+    "step": "client",
+    "inputs": [
+      "openapi.json"
+    ],
+    "writes": [
+      "summary.ts"
+    ]
+  },
+  {
+    "id": "G7",
+    "requirement": "G-01",
+    "result": "Проверить связку клиента и сервера",
+    "acceptance": "Подтверждена приёмка на одной версии",
+    "check": "Пройти сценарий без заглушек",
+    "depends": [
+      "G5",
+      "G6"
+    ],
+    "status": "pending",
+    "workflow": "greenfield",
+    "step": "acceptance",
+    "inputs": [
+      "openapi.json"
+    ],
+    "writes": []
+  },
+  {
+    "id": "G8",
+    "requirement": "G-01",
+    "result": "Проверить готовность",
+    "acceptance": "Разобраны замечания и ограничения",
+    "check": "Сверить результаты с G-01",
+    "depends": [
+      "G7"
+    ],
+    "status": "pending",
+    "workflow": "greenfield",
+    "step": "review",
+    "inputs": [],
+    "writes": []
+  }
+]

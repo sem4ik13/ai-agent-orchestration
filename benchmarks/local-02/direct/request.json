@@ -1,0 +1,22 @@
+[
+  {
+    "id": "D2",
+    "workflow": "bugfix",
+    "step": "fix",
+    "requirement": "D-01",
+    "result": "Select the comparator for the existing threshold.",
+    "acceptance": "Pass all price cases.",
+    "check": "Run price cases",
+    "inputs": [
+      "original.py",
+      "before.json"
+    ],
+    "writes": [
+      "corrected.py"
+    ],
+    "depends": [],
+    "status": "pending",
+    "risk": "low",
+    "verification": "automated"
+  }
+]

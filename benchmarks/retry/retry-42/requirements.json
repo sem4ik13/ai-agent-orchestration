@@ -1,0 +1,6 @@
+[
+  {
+    "id": "D-01",
+    "description": "Apply a 10% discount to members only, starting at an order subtotal of 10000 cents inclusive. Round the discount down to whole cents. No other changes."
+  }
+]

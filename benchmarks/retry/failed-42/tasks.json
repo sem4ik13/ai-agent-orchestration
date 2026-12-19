@@ -1,0 +1,64 @@
+[
+  {
+    "id": "D1",
+    "workflow": "bugfix",
+    "step": "diagnose",
+    "requirement": "D-01",
+    "result": "Identify why the first failing order is wrong.",
+    "acceptance": "Identify the defect class.",
+    "check": "Classify failing case",
+    "inputs": [
+      "original.py",
+      "before.json"
+    ],
+    "writes": [],
+    "depends": [],
+    "status": "done",
+    "report": "D1.json",
+    "digest": "b4f5da2e3a5f631bf6472555d0ce00503ee2bc93768f3ff9410f919a4d78dcbe",
+    "approval": {
+      "by": "simulation",
+      "reason": "Fixture oracle passed",
+      "digest": "b4f5da2e3a5f631bf6472555d0ce00503ee2bc93768f3ff9410f919a4d78dcbe"
+    }
+  },
+  {
+    "id": "D2",
+    "workflow": "bugfix",
+    "step": "fix",
+    "requirement": "D-01",
+    "result": "Select the comparator for the existing threshold.",
+    "acceptance": "Pass all price cases.",
+    "check": "Run price cases",
+    "inputs": [
+      "original.py",
+      "before.json"
+    ],
+    "writes": [
+      "corrected.py"
+    ],
+    "depends": [
+      "D1"
+    ],
+    "status": "blocked",
+    "reason": "Demo check failed"
+  },
+  {
+    "id": "D3",
+    "workflow": "bugfix",
+    "step": "review",
+    "requirement": "D-01",
+    "result": "Review the proposed comparator against the rule and results.",
+    "acceptance": "Accept only if all cases and the rule agree.",
+    "check": "Review proposed change",
+    "inputs": [
+      "corrected.py",
+      "after.json"
+    ],
+    "writes": [],
+    "depends": [
+      "D2"
+    ],
+    "status": "pending"
+  }
+]

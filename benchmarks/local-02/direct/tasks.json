@@ -1,0 +1,29 @@
+[
+  {
+    "id": "D2",
+    "workflow": "bugfix",
+    "step": "fix",
+    "requirement": "D-01",
+    "result": "Select the comparator for the existing threshold.",
+    "acceptance": "Pass all price cases.",
+    "check": "Run price cases",
+    "inputs": [
+      "original.py",
+      "before.json"
+    ],
+    "writes": [
+      "corrected.py"
+    ],
+    "depends": [],
+    "status": "done",
+    "risk": "low",
+    "verification": "automated",
+    "report": "D2.json",
+    "digest": "977f2c41541c6f45fe59b1bc706512514fb0b1b193cb298d3d89352725edf07c",
+    "approval": {
+      "by": "simulation",
+      "reason": "Fixture oracle passed",
+      "digest": "977f2c41541c6f45fe59b1bc706512514fb0b1b193cb298d3d89352725edf07c"
+    }
+  }
+]

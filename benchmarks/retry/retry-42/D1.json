@@ -1,0 +1,17 @@
+{
+  "task": "D1",
+  "role": "archaeologist_qa",
+  "summary": "Discount applies at >10000 instead of >=10000.",
+  "artifacts": [
+    "before.json"
+  ],
+  "limitations": "Synthetic fixture only.",
+  "checks": [
+    {
+      "name": "Classify failing case",
+      "expected": "Identify the defect class.",
+      "actual": "threshold, 7/8 price checks passed",
+      "outcome": "pass"
+    }
+  ]
+}

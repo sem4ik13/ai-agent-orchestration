@@ -1,0 +1,58 @@
+[
+  {
+    "cents": 0,
+    "member": true,
+    "expected": 0,
+    "actual": 0,
+    "pass": true
+  },
+  {
+    "cents": 9999,
+    "member": true,
+    "expected": 9999,
+    "actual": 9999,
+    "pass": true
+  },
+  {
+    "cents": 10000,
+    "member": true,
+    "expected": 9000,
+    "actual": 9000,
+    "pass": true
+  },
+  {
+    "cents": 10001,
+    "member": true,
+    "expected": 9001,
+    "actual": 9001,
+    "pass": true
+  },
+  {
+    "cents": 19999,
+    "member": true,
+    "expected": 18000,
+    "actual": 18000,
+    "pass": true
+  },
+  {
+    "cents": 10000,
+    "member": false,
+    "expected": 10000,
+    "actual": 10000,
+    "pass": true
+  },
+  {
+    "cents": 12000,
+    "member": false,
+    "expected": 12000,
+    "actual": 12000,
+    "pass": true
+  },
+  {
+    "cents": 20000,
+    "member": true,
+    "expected": 18000,
+    "actual": 18000,
+    "pass": true
+  }
+]

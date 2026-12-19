@@ -1,0 +1,94 @@
+{
+  "decision": {
+    "task": "D1",
+    "mode": "compact",
+    "reasons": [
+      "bounded_role_work"
+    ],
+    "related": [
+      "D1",
+      "D2",
+      "D3"
+    ],
+    "inputs": 4,
+    "targets": 1
+  },
+  "attempts": [
+    {
+      "mode": "compact",
+      "seed": 42,
+      "passed": 7,
+      "total": 8,
+      "complete": false,
+      "calls": [
+        {
+          "step": "diagnose",
+          "choice": "threshold",
+          "summary": "Discount applies at >10000 instead of >=10000, excluding the exact threshold.",
+          "prompt_bytes": 1317,
+          "input": 429,
+          "output": 32,
+          "wall_ms": 1218,
+          "load_ms": 4
+        },
+        {
+          "step": "fix",
+          "choice": ">",
+          "summary": "Threshold comparison uses > to exclude exact 10000 cents.",
+          "prompt_bytes": 1481,
+          "input": 471,
+          "output": 24,
+          "wall_ms": 1005,
+          "load_ms": 4
+        }
+      ],
+      "elapsed_ms": 2377
+    },
+    {
+      "mode": "routed",
+      "seed": 42,
+      "passed": 8,
+      "total": 8,
+      "complete": true,
+      "calls": [
+        {
+          "step": "diagnose",
+          "choice": "threshold",
+          "summary": "Discount applies at >10000 instead of >=10000.",
+          "prompt_bytes": 6770,
+          "input": 1513,
+          "output": 30,
+          "wall_ms": 1780,
+          "load_ms": 4
+        },
+        {
+          "step": "fix",
+          "choice": ">=",
+          "summary": "The comparator must be >= to include the order subtotal of 10000 cents as per requirement D-01.",
+          "prompt_bytes": 7031,
+          "input": 1586,
+          "output": 43,
+          "wall_ms": 2164,
+          "load_ms": 4
+        },
+        {
+          "step": "review",
+          "choice": "accept",
+          "summary": "Comparator correctly applies 10% discount down to whole cents for members at >=10000 cents; all test cases pass.",
+          "prompt_bytes": 7735,
+          "input": 1691,
+          "output": 37,
+          "wall_ms": 2062,
+          "load_ms": 4
+        }
+      ],
+      "elapsed_ms": 6372
+    }
+  ],
+  "retry": "quality_check_failed",
+  "complete": true,
+  "calls": 5,
+  "tokens": 5856,
+  "scenario": "reviewed",
+  "source": "ollama"
+}

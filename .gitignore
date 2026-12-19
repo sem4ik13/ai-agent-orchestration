@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+*.key
+*.pem
+backups/
+dist/
+*.zip
+*.log
+approved.json
+tasks.lock
+work/
+.idea/
+.vscode/
+.ruff_cache/
+.pytest_cache/
