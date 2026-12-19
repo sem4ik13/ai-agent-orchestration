@@ -1,6 +1,6 @@
 # Security and trust boundaries
 
-This release candidate targets a trusted, single-operator workspace. Review all task inputs and model-facing instructions before use.
+This release targets a trusted, single-operator workspace. Review all task inputs and model-facing instructions before use.
 
 - Role files describe expected behavior. Enforce file, network and process permissions in the host.
 - The queue records operator decisions and checks file digests. It does not authenticate users or resist a person who can rewrite the queue and evidence.
@@ -11,4 +11,4 @@ This release candidate targets a trusted, single-operator workspace. Review all 
 
 ## Reporting
 
-Send a minimal synthetic reproduction privately to the maintainer through an established private channel. If private vulnerability reporting is enabled on the hosting platform, use that channel. Do not include live credentials or private data in public issues. This candidate has no guaranteed response time or maintenance window.
+Send a minimal synthetic reproduction privately to the maintainer through an established private channel. If private vulnerability reporting is enabled on the hosting platform, use that channel. Do not include live credentials or private data in public issues. This project has no guaranteed response time or maintenance window.

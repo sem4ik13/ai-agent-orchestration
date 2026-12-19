@@ -1,14 +1,14 @@
 # Roadmap
 
-## Available in v1.0.0-rc.3
+## Available in v1.0.0
 
 - Local task graph validation, scoped context and evidence-based review.
 - Rule-based routing and one controlled retry in a synthetic exercise.
 - Recorded Ollama results, failure cases and offline replay.
 
-## Before a stable release
+## Maintenance
 
-- Verify the CI matrix on a hosted runner after publication is authorized.
+- Keep the Windows and Linux test matrix green for each release.
 - Check the onboarding instructions from a fresh checkout with an independent reviewer.
 - Review licensing and provenance for any future third-party material.
 

@@ -6,7 +6,7 @@
 
 A one-line fix can cost more to review with three model calls than to solve in one. This project makes the trade-off inspectable. It selects a route from a task graph, prepares a bounded context, tracks evidence and invalidates decisions when the underlying files change.
 
-**v1.0.0-rc.3** · Python 3.10–3.13 · Standard library for offline use · Optional local Ollama
+**v1.0.0** · Python 3.10–3.13 · Standard library for offline use · Optional local Ollama
 
 ## Scope
 
